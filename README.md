@@ -1,5 +1,8 @@
 # sheetcheck
 
+[![CI](https://github.com/okokha6688/sheetcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/okokha6688/sheetcheck/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Deterministic reconciliation for CSV / TSV / XLSX tables. Given two
 versions of the same table, sheetcheck reports **every cell that
 disagrees** — key, column, both values, and the numeric difference —
@@ -30,13 +33,38 @@ Typical uses:
 ## Install
 
 ```bash
-pip install sheetcheck        # once published to PyPI
-# or, from a checkout:
 pip install .
 ```
 
 Requires Python 3.11+. XLSX support uses `openpyxl` (installed
 automatically).
+
+## Try it in 30 seconds
+
+```bash
+cat > source.csv <<'EOF'
+id,account,amount,status
+A1,Operating,1200.50,active
+A3,Payroll,3820.75,pending
+EOF
+cat > agent_output.csv <<'EOF'
+id,account,amount,status
+A1,Operating,1200.50,active
+A3,Payroll,3820.57,pending
+EOF
+sheetcheck compare source.csv agent_output.csv --key id
+```
+
+Output (exit code `1`, because a difference was found):
+
+```text
+DIFFERENCES FOUND
+key=id left_rows=2 right_rows=2 matched_rows=1 mismatches=1 missing_in_right=0 extra_in_right=0
+  A3 · amount: '3820.75' != '3820.57'
+```
+
+The same pair of files ships in [`examples/`](examples/) in this
+repository.
 
 ## Use
 
@@ -50,13 +78,23 @@ sheetcheck compare a.csv b.csv --key id --ignore-columns updated_at,note
 Exit codes: `0` tables agree · `1` differences found · `2` error
 (unreadable file, missing or duplicate key, …).
 
-Example output:
+Example output (the bundled [`examples/`](examples/) pair):
 
 ```text
 DIFFERENCES FOUND
 key=id left_rows=3 right_rows=3 matched_rows=2 mismatches=1 missing_in_right=0 extra_in_right=0
-  A2 · amount: '50' != '51'
+  A3 · amount: '3820.75' != '3820.57'
 ```
+
+## What sheetcheck does not do
+
+- It never edits or "fixes" your files; it only reports.
+- It does not guess row matches: rows are matched on the key column
+  you name, and duplicate or empty keys are an error.
+- It does not upload anything: files are read locally, and the tool
+  makes no network requests. Please do not attach real financial or
+  personal data to issues; a minimal invented pair of files is enough
+  to reproduce a problem.
 
 Numbers are compared numerically when both sides parse as numbers
 (thousands separators and a trailing `%` are handled), with an optional

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — 2026-12-14
+
+- README: CI and license badges, 30-second try-it example with real
+  output, and a "What sheetcheck does not do" section.
+- CI: update actions/checkout and actions/setup-python to current
+  versions (removes Node.js 20 deprecation annotations).
+- Packaging: SPDX license expression and Python version classifiers.
+
 ## 0.1.0 — 2026-12-14
 
 - First public release.

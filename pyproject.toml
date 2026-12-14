@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sheetcheck"
-version = "0.1.0"
+version = "0.1.1"
 description = "Deterministic reconciliation for CSV/TSV/XLSX tables: report every cell that disagrees, with key, column, and both values."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "zhuerguai" }]
 keywords = ["spreadsheet", "reconciliation", "excel", "csv", "data-quality", "verification"]
 classifiers = [
@@ -16,8 +16,9 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: Financial and Insurance Industry",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Topic :: Office/Business :: Financial :: Spreadsheet",
     "Topic :: Software Development :: Quality Assurance",
 ]
