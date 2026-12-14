@@ -1,0 +1,25 @@
+name: Bug report
+description: A comparison result looks wrong, or sheetcheck crashed
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: sheetcheck version
+      placeholder: output of `sheetcheck --version`
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Smallest pair of input files (invented data only) plus the exact command.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: What sheetcheck reported, and what it should have reported.
+    validations:
+      required: true

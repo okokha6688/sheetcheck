@@ -1,0 +1,4 @@
+id,account,amount,status
+A1,Operating,1200.50,active
+A2,Reserve,50000,active
+A3,Payroll,3820.57,pending
